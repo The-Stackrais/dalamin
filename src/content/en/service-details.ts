@@ -105,6 +105,52 @@ export const serviceDetails: Record<string, ServiceDetails> = {
       { question: 'Are there monthly costs?', answer: 'Yes. Shopify has a monthly plan, WooCommerce needs hosting, and some apps have their own fee. We list them all in the quote, so there are no surprises later.' },
     ],
   },
+  'mobile-apps': {
+    signs: [
+      'The same customers order from you every week, by phone.',
+      'People ask if you have an app.',
+      'Your messages get lost between all the others on WhatsApp.',
+      'You have an app idea, and no clue what the first step is.',
+    ],
+    kinds: [
+      { name: 'Ordering app', text: 'The menu or the shop, the cart, the payment and where the order is now.' },
+      { name: 'Booking app', text: 'Free times, reminders and changes, without a phone call.' },
+      { name: 'Customer app', text: 'Points, offers and news for the people who already like you.' },
+      { name: 'A new product', text: 'The smallest useful version of your idea, ready to show to real users.' },
+    ],
+    steps: [
+      { name: 'Talk', text: 'We ask who will open the app, and what they want to do in the first ten seconds.', get: 'A short list of screens' },
+      { name: 'Design', text: 'We draw the screens and link them, so you can tap through them on your phone.', get: 'A design you can try' },
+      { name: 'Build', text: 'We build it in parts and send you a test version as we go.', get: 'A test app on your phone' },
+      { name: 'Publish', text: 'We prepare the store pages, answer the questions of Apple and Google, and fix what they ask for.', get: 'Your app in the stores' },
+    ],
+    compare: {
+      title: 'An app',
+      voice: 'or a website?',
+      text: 'Most businesses need the website first. The app comes when people keep coming back.',
+      columns: ['Website', 'Mobile app'],
+      rows: [
+        { label: 'How people find it', cells: ['Google, ads or a link', 'The app store, or your website'] },
+        { label: 'Best for', cells: ['New visitors', 'People who come back often'] },
+        { label: 'Notifications', cells: ['Limited', 'Right on the phone, if they allow it'] },
+        { label: 'Changes', cells: ['Live right away', 'Bigger ones wait for a store check'] },
+      ],
+    },
+    price: {
+      less: ['A short first version', 'A website or a system the app can use', 'One language to start with'],
+      more: ['Payments, maps or chat inside the app', 'Different apps for customers, staff and drivers', 'Connections to old systems'],
+    },
+    checks: {
+      title: 'Before the stores see it,',
+      voice: 'we check',
+      items: ['Small and large phones', 'A slow connection, and none at all', 'Arabic and English, in both directions', 'Sign-up, payment and sign-out', 'What happens when someone says no to notifications', 'Large text and screen readers'],
+    },
+    faqs: [
+      { question: 'What do Apple and Google charge?', answer: 'Apple asks for a yearly fee for a developer account, and Google for a one-time fee. Both are paid by you, because the accounts are in your name.' },
+      { question: 'Can Apple or Google refuse the app?', answer: 'They check every app, and sometimes they ask for changes. We know the usual reasons and plan for them, and we fix what they send back.' },
+      { question: 'Can you turn my website into an app?', answer: 'Sometimes. If the website is good on a phone, we can reuse a lot of it. The stores still want something that feels like an app, so we add what makes it worth installing.' },
+    ],
+  },
   'web-apps': {
     signs: [
       'The whole business depends on one spreadsheet.',
@@ -196,6 +242,52 @@ export const serviceDetails: Record<string, ServiceDetails> = {
       { question: 'Do you promise first place on Google?', answer: 'No, and we would be careful with anyone who does. We can promise the work, clear reports and honest advice about what is possible.' },
       { question: 'Do we need a blog?', answer: 'Not always. A few strong service pages often matter more than weekly posts. We suggest articles only when people are really searching for the answer.' },
       { question: 'Do you buy links?', answer: 'No. Bought links can get a site into trouble with Google. We look for real ones, such as suppliers, local groups and news.' },
+    ],
+  },
+  'google-maps': {
+    signs: [
+      'You search for your shop on the map and it is not there.',
+      'The map sends people to your old address.',
+      'People drive over and find you closed.',
+      'There are questions and reviews that nobody has answered.',
+    ],
+    kinds: [
+      { name: 'A new listing', text: 'For a business that is not on the map yet, from the first form to the first photo.' },
+      { name: 'A repair', text: 'Wrong pin, old phone number or two listings for the same shop. We clean it up.' },
+      { name: 'Several branches', text: 'One listing for each branch, with its own hours, phone number and manager.' },
+      { name: 'Monthly care', text: 'Photos, hours, questions and replies to reviews, every month.' },
+    ],
+    steps: [
+      { name: 'Look', text: 'We search for you the way a customer does, and write down what is missing or wrong.', get: 'A list of what to fix' },
+      { name: 'Set up', text: 'We fill in the profile, place the pin and add the photos.', get: 'A complete profile' },
+      { name: 'Prove', text: 'Google checks that the business is yours. We tell you what to film or send.', get: 'A verified listing' },
+      { name: 'Look after', text: 'We keep the hours right and help you answer reviews.', get: 'A listing that stays right' },
+    ],
+    compare: {
+      title: 'The map',
+      voice: 'and the website',
+      text: 'They help each other. The map brings people who are close, and the website answers the rest.',
+      columns: ['Google Maps', 'Your website'],
+      rows: [
+        { label: 'Who sees it', cells: ['People nearby, ready to go', 'Everyone, from anywhere'] },
+        { label: 'What they look for', cells: ['Hours, directions and a phone number', 'Services, prices and trust'] },
+        { label: 'Who sets the rules', cells: ['Google', 'You'] },
+        { label: 'What it costs', cells: ['Nothing to Google', 'The build, and the hosting'] },
+      ],
+    },
+    price: {
+      less: ['One place', 'Photos that are ready to use', 'A profile you can already open'],
+      more: ['Several branches', 'A listing that someone else controls', 'Monthly photos, posts and replies'],
+    },
+    checks: {
+      title: 'Before we call it done,',
+      voice: 'we check',
+      items: ['The pin is on the right door', 'The phone number rings', 'The hours match the sign on the door', 'The link opens the right page', 'There is only one listing', 'The directions work from both sides of the road'],
+    },
+    faqs: [
+      { question: 'Can you remove a bad review?', answer: 'Not because it is bad. If it breaks Google’s rules, we report it. For the others, a polite and honest reply does more good.' },
+      { question: 'Can you promise we come up first on the map?', answer: 'No. Google looks at how close you are, how well you match the search and how known you are. We make sure the parts you control are right.' },
+      { question: 'Do you sell reviews?', answer: 'No. Bought reviews break Google’s rules and can get the listing removed. We make it easy for real customers to write one.' },
     ],
   },
   'ads-and-social-media': {

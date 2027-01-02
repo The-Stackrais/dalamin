@@ -94,7 +94,7 @@ export const industries: Industry[] = [
     ],
     plan: [
       { name: 'Put the menu online', text: 'A small, quick site with the menu, the hours, the map and a way to book.', service: 'business-websites' },
-      { name: 'Be found nearby', text: 'Your Google Business Profile, map listing and menu, all saying the same thing.', service: 'seo-and-ai-search' },
+      { name: 'Be found nearby', text: 'Your Google Business Profile, map listing and menu, all saying the same thing.', service: 'google-maps' },
       { name: 'Fill the quiet days', text: 'Posts and small local ads for Tuesday, not for Saturday night.', service: 'ads-and-social-media' },
     ],
     faqs: [

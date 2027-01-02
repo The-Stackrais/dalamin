@@ -22,7 +22,7 @@ export async function Opening() {
             </span>
           ),
         )}
-        <span className="voice text-violet">
+        <span className="voice text-violet-light">
           <Words text={answer} />
         </span>
       </p>

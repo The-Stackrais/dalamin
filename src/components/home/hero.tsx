@@ -2,43 +2,47 @@ import type { CSSProperties } from 'react';
 import { getTexts } from '@/lib/texts';
 import { Button } from '../button';
 import { Watch } from '../motion/watch';
+import { Skyline } from '../saudi/skyline';
 import { heroCards } from './hero-cards';
 import { HeroStage } from './hero-stage';
 import { Opening } from './opening';
 
-/** A hand of cards. Scroll, and they are thrown across the screen while the first sentence lights up. */
+/** New York and Riyadh at night. Scroll, and samples of our work fly up while the first sentence lights up. */
 export async function Hero() {
   const { ui } = await getTexts();
   const t = ui.hero;
   const cards = heroCards(ui);
   return (
-    <HeroStage places={cards.map(({ hand, thrown, phone }) => ({ hand, thrown, phone }))}>
-      <div data-hello className="relative min-h-svh px-5 pt-28 text-center sm:pt-32 lg:pt-[max(6.5rem,13svh)]">
+    <HeroStage places={cards.map(({ start, thrown, phone }) => ({ start, thrown, phone }))}>
+      <div data-hello className="relative min-h-svh px-5 pt-28 pb-56 text-center sm:pt-[max(7.5rem,17svh)] lg:pt-[max(6.5rem,13svh)] moving:pb-0">
+        <div data-city className="hero-city absolute inset-x-0">
+          <Skyline />
+        </div>
         <Watch amount={0}>
           <h1 className="hero-title mx-auto w-fit text-[15.5vw] leading-[0.88] sm:text-[min(9.6vw,16.5svh)]">
             <span data-line="-1" className="hero-line block">
               {t.line[0]} <span className="max-sm:block">{t.line[1]}</span>
             </span>{' '}
             <span data-line="1" className="hero-line relative mx-auto block w-fit [animation-delay:90ms]">
-              <span className="voice inline-block px-[0.14em] pb-[0.06em] text-violet">{t.voice}</span>
-              <Selection name={t.you} />
+              <span className="voice inline-block px-[0.14em] pb-[0.06em] text-violet-light">{t.voice}</span>
+              <Selection name={t.cursor} />
             </span>
           </h1>
         </Watch>
         <div data-lead className="relative z-20">
-          <p className="mx-auto mt-8 max-w-[33rem] text-lg leading-snug text-balance sm:mt-[max(2.5rem,5.5svh)] xl:text-xl xl:leading-snug">{t.text}</p>
+          <p className="mx-auto mt-8 max-w-[33rem] text-lg leading-snug text-balance text-haze sm:mt-[max(2.5rem,5.5svh)] xl:text-xl xl:leading-snug">{t.text}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Button href="/contact">{ui.common.freeTalk}</Button>
-            <Button href="/projects" look="line" className="max-sm:hidden">
+            <Button href="/projects" look="white" className="max-sm:[@media(max-height:50rem)]:hidden">
               {t.projects}
             </Button>
           </div>
         </div>
       </div>
 
-      <Watch amount={0} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-svh [direction:ltr] [perspective:90rem]">
+      <Watch amount={0} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-svh [direction:ltr] [perspective:90rem] moving:block">
         <div data-fan className="size-full transform-3d">
-          {cards.map(({ id, hand, phone, card }, index) => {
+          {cards.map(({ id, start, phone, card }, index) => {
             const fromMiddle = Math.abs(index - 3);
             return (
               <div
@@ -46,19 +50,17 @@ export async function Hero() {
                 className="hero-spot"
                 style={
                   {
-                    '--x': hand.x,
-                    '--y': hand.y,
-                    '--px': phone.hand.x,
-                    '--py': phone.hand.y,
+                    '--x': start.x,
+                    '--y': start.y,
+                    '--px': phone.start.x,
+                    '--py': phone.start.y,
                     transform: `translateZ(${(3 - fromMiddle) * 2}rem)`,
                   } as CSSProperties
                 }
               >
-                <div data-fly className="size-0" style={{ transform: `rotate(${hand.turn}deg) scale(var(--card))` }}>
-                  <div className="deal" style={{ '--i': fromMiddle } as CSSProperties}>
-                    <div className="bob w-max" style={{ '--dur': `${5 + (index % 3)}s`, '--delay': `${-index * 1.3}s` } as CSSProperties}>
-                      <div className="-translate-1/2">{card}</div>
-                    </div>
+                <div data-fly className="size-0" style={{ transform: `rotate(${start.turn}deg) scale(var(--card))` }}>
+                  <div className="bob w-max" style={{ '--dur': `${5 + (index % 3)}s`, '--delay': `${-index * 1.3}s` } as CSSProperties}>
+                    <div className="-translate-1/2">{card}</div>
                   </div>
                 </div>
               </div>
@@ -72,7 +74,7 @@ export async function Hero() {
   );
 }
 
-/** The frame a design tool draws around the layer you picked, and the person who picked it. */
+/** The frame a design tool draws around the layer that is being worked on, and who is working on it: the AI. */
 function Selection({ name }: { name: string }) {
   return (
     <span aria-hidden="true" className="absolute inset-0 text-coral">

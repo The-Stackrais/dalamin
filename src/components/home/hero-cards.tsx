@@ -22,18 +22,18 @@ function Site({ address, className = '', children }: { address: string; classNam
 }
 
 /**
- * Where a card is held in the hand at the start, and where it lands after it is thrown.
+ * Where a card waits below the city at the start, and where it lands after it is thrown.
  * x is in vw from the middle, y in percent of the screen from the top.
  */
 type Place = { x: number; y: number; turn: number };
-export type HeroCard = { id: string; hand: Place; thrown: Place; phone: { hand: Place; thrown: Place }; card: ReactNode };
+export type HeroCard = { id: string; start: Place; thrown: Place; phone: { start: Place; thrown: Place }; card: ReactNode };
 
 export const heroCards = ({ hero: t, scenes: { site, shop } }: Texts['ui']): HeroCard[] => [
   {
     id: 'search',
-    hand: { x: -39, y: 104, turn: -24 },
+    start: { x: -39, y: 149, turn: -24 },
     thrown: { x: -29, y: 10, turn: -7 },
-    phone: { hand: { x: -50, y: 103, turn: -26 }, thrown: { x: -29, y: 19, turn: -8 } },
+    phone: { start: { x: -50, y: 148, turn: -26 }, thrown: { x: -29, y: 19, turn: -8 } },
     card: (
       <Card className="bg-white p-5">
         <p className="rounded-full border border-ink/15 px-4 py-2">{t.search.query}</p>
@@ -45,9 +45,9 @@ export const heroCards = ({ hero: t, scenes: { site, shop } }: Texts['ui']): Her
   },
   {
     id: 'site',
-    hand: { x: -27, y: 96, turn: -16 },
+    start: { x: -27, y: 141, turn: -16 },
     thrown: { x: -45.5, y: 55, turn: -9 },
-    phone: { hand: { x: -34, y: 96, turn: -17 }, thrown: { x: -36, y: 86, turn: -12 } },
+    phone: { start: { x: -34, y: 141, turn: -17 }, thrown: { x: -36, y: 86, turn: -12 } },
     card: (
       <Site address={site.address}>
         <Image src={pair} alt="" sizes="18rem" loading="eager" className="aspect-[5/4] w-full object-cover object-[62%_50%]" />
@@ -60,11 +60,11 @@ export const heroCards = ({ hero: t, scenes: { site, shop } }: Texts['ui']): Her
   },
   {
     id: 'code',
-    hand: { x: -14, y: 90, turn: -8 },
+    start: { x: -14, y: 135, turn: -8 },
     thrown: { x: -25, y: 98, turn: 6 },
-    phone: { hand: { x: -17, y: 91, turn: -8 }, thrown: { x: -75, y: 56, turn: -6 } },
+    phone: { start: { x: -17, y: 136, turn: -8 }, thrown: { x: -75, y: 56, turn: -6 } },
     card: (
-      <Card className="bg-ink pb-7">
+      <Card className="bg-ink pb-7 ring-1 ring-white/20">
         <BrowserBar address={t.code} />
         <Code words={[site.headline, site.button]} className="px-4 text-[0.82rem]" />
       </Card>
@@ -72,13 +72,12 @@ export const heroCards = ({ hero: t, scenes: { site, shop } }: Texts['ui']): Her
   },
   {
     id: 'person',
-    hand: { x: 0, y: 86, turn: 0 },
+    start: { x: 0, y: 131, turn: 0 },
     thrown: { x: 44, y: 34, turn: 7 },
-    phone: { hand: { x: 0, y: 87, turn: 0 }, thrown: { x: 27, y: 17, turn: 7 } },
+    phone: { start: { x: 0, y: 132, turn: 0 }, thrown: { x: 27, y: 17, turn: 7 } },
     card: (
       <Card className="relative">
-        {/* The biggest picture on the first screen, so it goes first. */}
-        <Image src={woman} alt="" sizes="24rem" loading="eager" fetchPriority="high" className="aspect-[4/5] w-full object-cover object-[52%_50%]" />
+        <Image src={woman} alt="" sizes="24rem" loading="eager" className="aspect-[4/5] w-full object-cover object-[52%_50%]" />
         <p className="absolute inset-x-3 bottom-3 rounded-2xl bg-white px-4 py-2.5 leading-snug">
           <b className="block">{t.live.title}</b> {t.live.text}
         </p>
@@ -87,9 +86,9 @@ export const heroCards = ({ hero: t, scenes: { site, shop } }: Texts['ui']): Her
   },
   {
     id: 'shop',
-    hand: { x: 14, y: 90, turn: 8 },
+    start: { x: 14, y: 135, turn: 8 },
     thrown: { x: 9, y: 101, turn: -5 },
-    phone: { hand: { x: 17, y: 91, turn: 8 }, thrown: { x: 12, y: 92, turn: 5 } },
+    phone: { start: { x: 17, y: 136, turn: 8 }, thrown: { x: 12, y: 92, turn: 5 } },
     card: (
       <Site address={shop.address}>
         <ProductArt kind={shop.kind} className="aspect-[5/4] w-full" />
@@ -104,9 +103,9 @@ export const heroCards = ({ hero: t, scenes: { site, shop } }: Texts['ui']): Her
   },
   {
     id: 'report',
-    hand: { x: 27, y: 96, turn: 16 },
+    start: { x: 27, y: 141, turn: 16 },
     thrown: { x: 8, y: 4, turn: 5 },
-    phone: { hand: { x: 34, y: 96, turn: 17 }, thrown: { x: 78, y: 48, turn: 10 } },
+    phone: { start: { x: 34, y: 141, turn: 17 }, thrown: { x: 78, y: 48, turn: 10 } },
     card: (
       <Card className="bg-violet p-5 text-white">
         <p className="font-display text-xl font-bold">{t.visitors}</p>
@@ -124,9 +123,9 @@ export const heroCards = ({ hero: t, scenes: { site, shop } }: Texts['ui']): Her
   },
   {
     id: 'ai',
-    hand: { x: 39, y: 104, turn: 24 },
+    start: { x: 39, y: 149, turn: 24 },
     thrown: { x: 33, y: 95, turn: -8 },
-    phone: { hand: { x: 50, y: 103, turn: 26 }, thrown: { x: 48, y: 82, turn: -9 } },
+    phone: { start: { x: 50, y: 148, turn: 26 }, thrown: { x: 48, y: 82, turn: -9 } },
     card: (
       <Card className="bg-lilac p-5">
         <p className="text-sm font-semibold">{t.ai.label}</p>

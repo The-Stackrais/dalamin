@@ -17,16 +17,35 @@ const lines = [
   'M1176 170C1174 156 1176 146 1173 134M1173 134C1166 124 1157 126 1153 134M1173 134C1180 124 1189 126 1193 134M1173 134C1172 122 1165 116 1158 117M1173 134C1175 122 1182 116 1189 118',
 ];
 
+/** The way the plane takes, as the four points of a curve. Same as `.skyline .plane` in globals.css. */
+const flight = [[488, 118], [520, 64], [572, 48], [612, 74]] as const;
+
+const onTheWay = (t: number, axis: 0 | 1) => {
+  const [a, b, c, d] = flight;
+  const left = 1 - t;
+  return left ** 3 * a[axis] + 3 * left * left * t * b[axis] + 3 * left * t * t * c[axis] + t ** 3 * d[axis];
+};
+
+const dots = Array.from({ length: 13 }, (_, index) => {
+  const t = index / 13.5;
+  return { cx: onTheWay(t, 0).toFixed(1), cy: onTheWay(t, 1).toFixed(1) };
+});
+
+/** Phones are too narrow for both cities, so the view drifts slowly from one to the other. */
 export function Skyline({ className = '' }: { className?: string }) {
   return (
-    <Watch amount={0.1} aria-hidden="true" className={`pointer-events-none overflow-hidden ${className}`}>
-      <svg viewBox="96 0 1112 172" className="skyline mx-auto block w-[max(100%,62rem)] text-violet-light max-lg:-translate-x-[calc(var(--dir)*-1*(62rem-100vw)/2)]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        {lines.map((d, index) => (
-          <path key={d} d={d} pathLength="1" className="line" style={{ '--i': index } as CSSProperties} />
+    <Watch amount={0.1} aria-hidden="true" className={`scene pointer-events-none overflow-hidden [direction:ltr] ${className}`}>
+      <svg viewBox="0 0 1112 172" className="skyline block w-[max(100%,var(--city))] text-violet-light" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <g transform="translate(-96)">
+          {lines.map((d, index) => (
+            <path key={d} d={d} pathLength="1" className="line" style={{ '--i': index } as CSSProperties} />
+          ))}
+          <path d="M96 170H1208" pathLength="1" className="line" style={{ '--i': 0 } as CSSProperties} />
+        </g>
+        {dots.map((dot, index) => (
+          <circle key={dot.cx} {...dot} r="1.5" className="dot fill-coral stroke-none" style={{ '--i': index } as CSSProperties} />
         ))}
-        <path d="M96 170H1208" pathLength="1" className="line" style={{ '--i': 0 } as CSSProperties} />
-        <path d="M584 118C616 64 668 48 708 74" strokeDasharray="1 9" className="stroke-coral" strokeWidth="2.4" />
-        <path d="M722 84L699 82L707 74L703 64Z" className="fill-coral stroke-coral" />
+        <path d="M19 0L-4 -9L1 0L-4 9Z" className="plane fill-coral stroke-coral" />
       </svg>
     </Watch>
   );

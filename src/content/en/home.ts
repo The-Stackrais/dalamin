@@ -18,7 +18,12 @@ export const faqs = [
   {
     question: 'What does Dalamin do?',
     answer:
-      'Dalamin is a New York marketing agency that builds websites. We make business websites, online stores and web apps, then help people find them with SEO, Google and Meta ads, social media and AI chat. You can pick one service or let us look after everything.',
+      'Dalamin is a New York marketing agency that builds with AI. We make websites, online stores, mobile apps and web apps, then help people find them with SEO, Google Maps, ads, social media and AI chat. You can pick one service or let us look after everything.',
+  },
+  {
+    question: 'How do you use AI?',
+    answer:
+      'AI does the quick and repeated parts: first drafts, checks, reports and simple answers at night. People make the plan, design the pages and read every text before it goes live. So you get the speed of AI, and a person who answers for the result.',
   },
   {
     question: 'How much does a website cost?',

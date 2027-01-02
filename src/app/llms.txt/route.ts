@@ -13,7 +13,7 @@ export async function GET() {
 }
 
 async function summary(language: Language) {
-  const { ui, services, industries, websiteKinds, home } = texts[language];
+  const { ui, services, industries, home } = texts[language];
   const { common } = ui;
   const link = (label: string, path: string) => `[${label}](${site.url}${localPath(language, path)})`;
   const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
@@ -23,11 +23,9 @@ async function summary(language: Language) {
     `## ${languageInfo[language].name}`,
     ui.meta.description,
     `### ${common.services}`,
-    list(services.map(({ name, slug, summary, includes }) => `${link(name, `/services/${slug}`)}: ${summary} (${includes.join(', ')})`)),
+    list(services.map(({ name, slug, summary, includes, ai }) => `${link(name, `/services/${slug}`)}: ${summary} (${includes.join(', ')}) ${ui.home.services.ai}: ${ai}`)),
     `### ${common.whoWeHelp}`,
     list(industries.map(({ name, slug, summary }) => `${link(name, `/who-we-help/${slug}`)}: ${summary}`)),
-    `### ${ui.home.websites.label}`,
-    list(websiteKinds.map(({ name, best, text }) => `${name}: ${best} ${text}`)),
     `### ${common.projects}`,
     list(projects.map(({ name, slug, summary, builtBy }) => `${link(name, `/projects/${slug}`)}: ${summary}${builtBy ? ` ${ui.projectPage.builtBy}: ${builtBy}.` : ''}`)),
     `### ${common.questions}`,

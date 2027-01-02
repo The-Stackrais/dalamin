@@ -7,9 +7,8 @@ import * as process from './process';
 import { serviceDetails } from './service-details';
 import { services } from './services';
 import { ui } from './ui';
-import { websiteKinds } from './websites';
 
-export const en = { ui, about, contact, home, industries, industryDetails, process, serviceDetails, services, websiteKinds };
+export const en = { ui, about, contact, home, industries, industryDetails, process, serviceDetails, services };
 
 /** The Arabic texts must have the same parts as the English ones. */
 export type Texts = typeof en;

@@ -3,9 +3,9 @@ import type { Product } from '@/components/scenes/mock';
 /** Every word on the site that is not in one of the other content files. */
 export const ui = {
   meta: {
-    title: 'Dalamin | New York Web Design and Marketing Agency',
+    title: 'Dalamin | AI Web Design, Apps and Marketing Agency',
     description:
-      'Dalamin is a New York agency that builds websites, online stores and web apps, then brings people to them with SEO, ads and AI. Book a free consultation.',
+      'Dalamin is a New York agency that works with AI. We build websites, stores and mobile apps, and bring people to them with SEO, Google Maps and ads.',
     city: 'New York',
   },
 
@@ -61,11 +61,12 @@ export const ui = {
   },
 
   hero: {
-    line: ['Smarter', 'websites.'],
-    voice: 'Real growth.',
-    text: 'We are a New York agency that builds your website or online store. Then we bring people to it with SEO, ads and AI.',
+    line: ['Websites', 'and ads,'],
+    voice: 'built with AI.',
+    text: 'We are a New York agency that works with AI every day. We build your website, store or app, then bring people to it from Google, the map and ads.',
     projects: 'See our projects',
-    you: 'you',
+    /** The name on the cursor in the headline. */
+    cursor: 'AI',
     search: { query: 'running shoes size 42', label: 'Sponsored', title: 'Running shoes, at your door tomorrow', text: 'Every size from 36 to 48. Free returns.' },
     live: { title: 'Your new site is live', text: 'First message, 9:12 this morning' },
     code: 'your homepage',
@@ -76,12 +77,12 @@ export const ui = {
   /** The sentence that lights up while you scroll. A small photo comes after each part except the last. */
   opening: {
     parts: ['You started a business, not a web team. Somehow you now also fix the website,', 'run the ads', 'and answer messages', 'at midnight.'],
-    answer: 'We can take that part.',
+    answer: 'Leave it to us and AI.',
   },
 
   home: {
     tools: 'Tools we work with',
-    services: { title: 'Websites and marketing,', voice: 'from one team', note: 'Take one, or mix them. Not sure? Just ask.', link: 'See what you get' },
+    services: { title: 'Everything you need,', voice: 'with AI on the team', note: 'Take one, or mix them. Not sure? Just ask.', link: 'See what you get', ai: 'Where AI helps' },
     demo: {
       title: 'AI asks the questions.',
       voice: 'You get the call.',
@@ -91,13 +92,6 @@ export const ui = {
       customer: 'Customer: ',
       notes: 'Notes for the team',
       hand: 'I’ll call them today!',
-    },
-    websites: {
-      title: 'Which kind of website',
-      voice: 'do you need?',
-      text: 'There are five good ways to build one. The sites we list are not our work. They are good examples, worth a visit before you choose.',
-      visit: 'Good ones to visit',
-      label: 'Kinds of website',
     },
     work: {
       title: 'Sites you can',
@@ -163,10 +157,24 @@ export const ui = {
         { title: 'Added to your list', text: 'Online store, 60 products. Call on Thursday.' },
       ],
     },
-    blog: { title: 'New on the blog', note: 'you can do this' },
-    layers: ['Your data', 'Your rules', 'What people see'],
-    week: { title: 'This week', paid: 'Payment in', days: ['M', 'T', 'W', 'T', 'F'] },
-    sale: 'The sale starts now',
+    app: {
+      name: 'your business',
+      hello: 'Good to see you!',
+      order: 'Your order is on the way',
+      time: 'Here in 12 minutes',
+      again: 'Order again',
+      items: ['Shoes', 'Headphones', 'Bag'],
+      notice: { title: 'Your order is ready', text: 'See where it is now' },
+      note: 'in their pocket',
+    },
+    map: {
+      search: 'shoe shop near me',
+      name: 'your business',
+      open: 'Open until 10 pm',
+      buttons: ['Directions', 'Call', 'Website'],
+      you: 'They are here',
+      note: 'they found you!',
+    },
     windows: {
       'shops-and-brands': { headline: 'New in the store', button: 'Shop now' },
       'hotels-and-travel': { headline: 'Two nights by the sea', button: 'Book a room' },
@@ -242,7 +250,7 @@ export const ui = {
     text: 'We are Dalamin, from New York. We help growing businesses look right online and get found. We make the website, bring people to it and keep an eye on what happens next.',
     photos: ['A developer writing code on a large screen', 'A laptop with a chart of website visitors'],
     short: { title: 'The short', voice: 'version' },
-    services: { title: 'What we do', voice: 'all day', text: 'Six services. Pick one, or let them work together.' },
+    services: { title: 'What we do', voice: 'all day', text: 'Eight services. Pick one, or let them work together.' },
     team: {
       title: 'Why one team',
       voice: 'is easier',

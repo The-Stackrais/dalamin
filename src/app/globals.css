@@ -49,6 +49,7 @@
   --color-pink: #ffc6e4;
   --color-sky: #cfe0ff;
   --color-leaf: #c8f4e1;
+  --color-aqua: #c2eef5;
 }
 
 @layer base {
@@ -59,6 +60,8 @@
     --face-hand: "Caveat", "Caveat Fallback";
     /* 1 when lines run to the right and -1 when they run to the left. Movements sideways are multiplied by it. */
     --dir: 1;
+    /* The narrowest the drawn skyline gets. */
+    --city: 68rem;
     scroll-padding-top: 5.5rem;
 
     /* Everything is sized in rem, so on a big monitor the whole design grows with the window. */
@@ -131,10 +134,9 @@
   /* How big the cards are. The layout is drawn for a large laptop. */
   --card: 0.78;
   background:
-    radial-gradient(75vmax 34vmax at 50% 112%, rgb(108 77 255 / 0.8), rgb(108 77 255 / 0.22) 58%, transparent 76%),
-    radial-gradient(44vmax 30vmax at 2% 0%, rgb(255 198 228 / 0.55), transparent 70%),
-    radial-gradient(48vmax 32vmax at 100% 4%, rgb(207 224 255 / 0.85), transparent 70%),
-    #fff;
+    radial-gradient(70vmax 24vmax at 50% 106%, rgb(108 77 255 / 0.6), transparent 72%),
+    radial-gradient(60rem 42rem at 92% -6%, rgb(108 77 255 / 0.5), transparent 70%),
+    var(--color-ink);
 
   @media (height >= 50rem) {
     --card: 0.95;
@@ -146,7 +148,6 @@
 
   @media (width >= 48rem) and (height < 46rem) {
     --card: 0.5;
-    --drop: 3rem;
   }
 
   @media (width >= 48rem) and (height >= 50rem) {
@@ -157,7 +158,7 @@
     --card: 1.2;
   }
 
-  /* On wide screens the cards sit right below the buttons, so their size follows the free height. */
+  /* On wide screens the size follows the height, so the sentence in the middle stays free. */
   @media (width >= 80rem) and (50rem <= height < 53rem) {
     --card: 0.7;
   }
@@ -175,14 +176,35 @@
   }
 }
 
-/* The dots of a design canvas, fading out before they reach the cards. */
+/* The dots of a design canvas, which pass for stars. They fade out before they reach the city. */
 .hero-stage::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(circle, rgb(23 13 56 / 0.16) 1px, transparent 1.6px) 0 0 / 1.9rem 1.9rem;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.2) 1px, transparent 1.6px) 0 0 / 1.9rem 1.9rem;
   mask: linear-gradient(#000, transparent 78%);
+}
+
+/* On low, wide screens the city stands a little deeper, so its plane does not fly into the buttons. */
+.hero-city {
+  bottom: 0;
+
+  @media (width >= 68rem) {
+    bottom: calc(-1 * clamp(0rem, 13.2rem - 47svh + 11.2vw, 6rem));
+  }
+
+  @media (width < 68rem) and (height < 50rem) {
+    --city: 48rem;
+  }
+
+  @media (width < 68rem) and (height < 38rem) {
+    bottom: -2rem;
+  }
+
+  @media (40rem <= width < 68rem) and (height >= 56rem) {
+    --city: 100rem;
+  }
 }
 
 /* The headline is picked up like a layer in a design tool. */
@@ -212,20 +234,12 @@
 
   @media (width >= 48rem) {
     left: calc(50% + var(--x) * 1vw);
-    top: calc(var(--y) * 1% + var(--drop, 0rem));
+    top: calc(var(--y) * 1%);
   }
-}
-
-.deal {
-  animation: deal 1s cubic-bezier(0.2, 1.15, 0.35, 1) calc(var(--i) * 0.09s) both;
 }
 
 .bob {
   animation: bob var(--dur) ease-in-out var(--delay) infinite alternate;
-}
-
-@keyframes deal {
-  from { transform: translateY(75vh) rotate(18deg); }
 }
 
 @keyframes bob {
@@ -393,32 +407,10 @@ html:has(.drawer[open]) {
   100% { transform: none; opacity: 0; }
 }
 
-@keyframes quarter-turns {
-  0%, 18% { transform: rotate(0deg); }
-  25%, 43% { transform: rotate(90deg); }
-  50%, 68% { transform: rotate(180deg); }
-  75%, 93% { transform: rotate(270deg); }
-  100% { transform: rotate(360deg); }
-}
-
 @keyframes build-loop {
   0%, 4% { opacity: 0; transform: translate(calc(var(--dir) * var(--bx, 0rem)), 3.5rem) rotate(var(--br, 5deg)); }
   16%, 90% { opacity: 1; transform: none; }
   97%, 100% { opacity: 0; transform: none; }
-}
-
-@keyframes swap-down {
-  0%, 20% { transform: none; }
-  32%, 70% { transform: translateY(7.2rem); }
-  82%, 100% { transform: none; }
-}
-
-@keyframes swap-up {
-  0%, 20% { transform: none; }
-  26% { transform: translateY(-2rem) scale(1.06) rotate(-2deg); }
-  32%, 70% { transform: translateY(-5rem); }
-  76% { transform: translateY(-2rem) scale(1.06) rotate(2deg); }
-  82%, 100% { transform: none; }
 }
 
 @keyframes press {
@@ -426,29 +418,29 @@ html:has(.drawer[open]) {
   29% { transform: scale(0.92); }
 }
 
-@keyframes to-cart {
-  0%, 29% { transform: scale(0.4); opacity: 0; }
-  34% { transform: translateY(-1.5rem); opacity: 1; }
-  52% { transform: translate(calc(var(--dir) * 7rem), -8.5rem) scale(0.35) rotate(30deg); opacity: 1; }
-  54%, 100% { transform: translate(calc(var(--dir) * 7rem), -8.5rem) scale(0); opacity: 0; }
-}
-
-@keyframes count {
-  0%, 50% { transform: scale(0); }
-  56% { transform: scale(1.5); }
-  62%, 94% { transform: none; }
-  100% { transform: scale(0); }
-}
-
-@keyframes open-up {
-  0%, 100% { transform: translateZ(calc(var(--lift) * 0.18)); }
-  35%, 70% { transform: translateZ(var(--lift)); }
-}
-
 @keyframes slide-knob {
   0%, 12% { transform: translateX(0); }
   38%, 62% { transform: translateX(calc(var(--dir) * var(--far, 8rem))); }
   84%, 100% { transform: translateX(0); }
+}
+
+/* A line that fills up, and a route that is drawn on a map. */
+@keyframes fill-loop {
+  0%, 6% { transform: scaleX(0.08); }
+  60%, 94% { transform: scaleX(0.72); }
+  100% { transform: scaleX(0.08); }
+}
+
+@keyframes route-loop {
+  0%, 16% { stroke-dashoffset: 1.02; }
+  48%, 96% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1.02; }
+}
+
+/* From New York to Riyadh, with a rest at both ends. */
+@keyframes fly-over {
+  0%, 8% { transform: none; }
+  92%, 100% { transform: translateX(calc(100vw - var(--city))); }
 }
 
 @keyframes twinkle {
@@ -463,9 +455,27 @@ html:has(.drawer[open]) {
   animation: var(--anim) var(--dur, 9s) var(--ease, ease-in-out) var(--delay, 0s) infinite both;
 }
 
+/* The plane that flies between the two cities. */
+.skyline .plane {
+  offset-path: path('M488 118C520 64 572 48 612 74');
+  offset-distance: 100%;
+}
+
+@media (width < 68rem) {
+  .skyline {
+    /* Without motion, everybody sees the city of their own language. */
+    translate: calc((1 - var(--dir)) / 2 * (100vw - var(--city))) 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      translate: none;
+      animation: fly-over 11s ease-in-out 0.8s infinite alternate both;
+    }
+  }
+}
+
 /* A scene rests until it is on screen. Without JavaScript nothing can wake it, so it just plays. */
 @media (scripting: enabled) {
-  .scene:not([data-live]) .loop,
+  .scene:not([data-live]) :is(.loop, .skyline),
   .watch:not([data-live]) :is(.bob, .ticker) {
     animation-play-state: paused;
   }
@@ -568,6 +578,22 @@ html:has(.drawer[open]) {
     stroke-dashoffset: 1.02;
   }
 
+  .watch .skyline .dot {
+    transition: opacity 0.2s ease calc(1.1s + var(--i) * 0.1s);
+  }
+
+  .watch:not([data-shown]) .skyline .dot {
+    opacity: 0;
+  }
+
+  .watch .skyline .plane {
+    transition: offset-distance 1.5s linear 1.05s;
+  }
+
+  .watch:not([data-shown]) .skyline .plane {
+    offset-distance: 0%;
+  }
+
   .watch .sadu {
     transition: clip-path 1.8s steps(28);
   }
@@ -604,7 +630,6 @@ html:has(.drawer[open]) {
 @media (prefers-reduced-motion: reduce) {
   .loop,
   .ticker,
-  .deal,
   .bob,
   .hero-line,
   .letter-out,
@@ -660,13 +685,23 @@ html:has(.drawer[open]) {
   line-height: 1.9;
 }
 
-/* The headline of the homepage has to leave room for the cards below it. */
+/* The headline of the homepage has to leave room for the city below it. */
 .hero-title:lang(ar) {
   font-size: 14vw;
   line-height: 1.12;
 
   @media (width >= 40rem) {
     font-size: min(8vw, 13.5svh);
+  }
+
+  /* The second line is long, and has to stay in one piece on a phone. */
+  .voice {
+    margin-top: 0.06em;
+    white-space: nowrap;
+
+    @media (width < 40rem) {
+      font-size: 1em;
+    }
   }
 }
 

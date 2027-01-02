@@ -1,8 +1,8 @@
 export const shortVersion = [
-  { label: 'What we are', text: 'A marketing agency that also designs and builds websites.' },
+  { label: 'What we are', text: 'A marketing agency that designs and builds with AI.' },
   { label: 'Where we are', text: 'New York. We meet online, so your business can be anywhere.' },
-  { label: 'What we make', text: 'Business websites, online stores, web apps and booking tools.' },
-  { label: 'What we run', text: 'SEO, AI search, Google and Meta ads, social media and AI chat.' },
+  { label: 'What we make', text: 'Websites, online stores, mobile apps, web apps and booking tools.' },
+  { label: 'What we run', text: 'SEO, AI search, Google Maps, Google and Meta ads, social media and AI chat.' },
   { label: 'Who it is for', text: 'Small and growing businesses that want one team for all of it.' },
   { label: 'How it starts', text: 'With a free talk, and then a written quote.' },
   { label: 'Who builds with us', text: 'Stackrais, our technology partner. They look after the systems.' },

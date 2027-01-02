@@ -7,6 +7,8 @@ export type Service = {
   line: string;
   summary: string;
   includes: string[];
+  /** What AI does in this service, and what a person does. */
+  ai: string;
   /** The rest is for the service's own page. */
   intro: string;
   goodFor: string[];
@@ -23,6 +25,7 @@ export const services: Service[] = [
     line: 'Fast pages that make it easy to say yes.',
     summary: 'We design and build sites that load quickly, feel right on a phone and help people call, book or ask for a price.',
     includes: ['WordPress or headless', 'Easy for your team to edit', 'Care after launch'],
+    ai: 'It makes the first page drafts fast. A designer finishes them with you.',
     intro:
       'A clear website for your business, on WordPress or a headless setup. Your team can change the words and photos without calling us.',
     goodFor: ['Clinics, studios and local services', 'Hotels, lodges and restaurants', 'Consultants and small companies'],
@@ -57,6 +60,7 @@ export const services: Service[] = [
     line: 'Your shop is closed. Orders are still coming in.',
     summary: 'We set up your products, payments and delivery, then keep the way to checkout short and clear.',
     includes: ['Shopify or WooCommerce', 'Payments and delivery', 'Moving from your old shop'],
+    ai: 'It writes a first draft for every product. One of us checks it before it goes live.',
     intro:
       'A store on Shopify or WooCommerce that your team can run every day. We take care of the design, the payments, the delivery rules and the first products.',
     goodFor: ['Shops that want to sell online', 'Brands moving off an old store', 'Products people buy again and again'],
@@ -85,12 +89,48 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: 'mobile-apps',
+    name: 'Mobile app design',
+    short: 'For iPhone and Android',
+    line: 'Your business, in their pocket all day.',
+    summary: 'We design and build apps for iPhone and Android, help you get them into the stores and keep them working after that.',
+    includes: ['iPhone and Android', 'Design you can try first', 'App store setup'],
+    ai: 'It helps us sketch screens and write code faster. A developer reviews the work.',
+    intro:
+      'An app for the people who come back to you: to order, to book or to see what is new. You try the screens on your own phone before we build them.',
+    goodFor: ['Shops and restaurants with regular customers', 'Services people book again and again', 'Founders with an app idea'],
+    parts: [
+      { name: 'Screens you can try', text: 'We design the main screens and send them to your phone. You tap through them before any code is written.' },
+      { name: 'One app, two stores', text: 'The same app runs on iPhone and Android, so you do not pay for it twice.' },
+      { name: 'Notifications', text: 'A short message when an order is ready or a booking is near. Only the useful ones.' },
+      { name: 'Payments and accounts', text: 'People sign in, pay and see their orders without calling you.' },
+      { name: 'Getting into the stores', text: 'We prepare the pictures, the texts and the forms that Apple and Google ask for.' },
+      { name: 'Updates', text: 'Phones change every year. We keep the app working and add what your customers ask for.' },
+    ],
+    tools: ['Figma', 'React Native', 'Expo', 'TypeScript', 'App Store Connect', 'Google Play Console'],
+    faqs: [
+      {
+        question: 'Do I need an app, or is a website enough?',
+        answer: 'If people visit you once in a while, a good website is enough. An app makes sense when the same people come back often. We will tell you honestly which one you need.',
+      },
+      {
+        question: 'Does one app work on iPhone and Android?',
+        answer: 'Yes. We build one app that runs on both, and test it on both before it goes out.',
+      },
+      {
+        question: 'Who owns the app?',
+        answer: 'You do. The code is yours, and the App Store and Google Play accounts are in your name.',
+      },
+    ],
+  },
+  {
     slug: 'web-apps',
     name: 'Web apps and booking',
     short: 'Quotes, bookings, accounts',
     line: 'For the day a normal website is not enough.',
     summary: 'Bookings, quotes, customer accounts and dashboards, made around the way you already work.',
     includes: ['Booking and quote tools', 'Customer accounts', 'First version of a SaaS'],
+    ai: 'It checks the code with us and looks for mistakes, before your customers find them.',
     intro:
       'When you still run bookings, quotes or stock from a spreadsheet, a small web app can take that over. We build it with Next.js, one useful piece at a time.',
     goodFor: ['Teams tired of spreadsheets', 'Businesses that quote every job', 'Founders with a first product idea'],
@@ -125,6 +165,7 @@ export const services: Service[] = [
     line: 'Get found on Google, and in the answers AI gives.',
     summary: 'We fix your site, write clear pages and organize your details, so Google, ChatGPT and Gemini understand what you do.',
     includes: ['Website fixes and speed', 'Keyword research and content', 'Clear answers AI can quote'],
+    ai: 'It sorts the questions people ask. We write answers that sound like you.',
     intro:
       'People search on Google, and more and more of them ask an AI tool. We make your website easy to read for both, so your name comes up when it should.',
     goodFor: ['Local businesses people look for nearby', 'Stores with many products', 'Companies that explain before they sell'],
@@ -153,12 +194,48 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: 'google-maps',
+    name: 'Google Maps listing',
+    short: 'Found by people nearby',
+    line: 'Be the pin they drive to.',
+    summary: 'We add your business to Google Maps, or fix the listing you have, with the right place, hours, photos and phone number.',
+    includes: ['New listing or a repair', 'Photos, hours and services', 'Help with reviews'],
+    ai: 'It drafts a reply to every review. You approve it and send it.',
+    intro:
+      'When someone nearby searches for what you do, Google shows a map first. We put your business on it, with details people can trust and a button to call you.',
+    goodFor: ['Shops, restaurants and cafes', 'Clinics, salons and workshops', 'Services that drive to the customer'],
+    parts: [
+      { name: 'Your place on the map', text: 'We create your Google Business Profile, or help you claim the one that is already there.' },
+      { name: 'Proof that it is you', text: 'Google asks for proof before it shows your changes. We walk you through it.' },
+      { name: 'Details that are right', text: 'Name, hours, phone number, website and services, the same everywhere people look.' },
+      { name: 'Photos that help', text: 'The entrance, the parking, the inside and the work. So people know they are in the right place.' },
+      { name: 'Reviews', text: 'A short link to ask happy customers, and calm replies to the unhappy ones.' },
+      { name: 'Holidays and changes', text: 'Ramadan hours, holidays or a new branch. We update the map before people arrive at a closed door.' },
+    ],
+    tools: ['Google Business Profile', 'Google Maps', 'Search Console', 'Google Analytics'],
+    faqs: [
+      {
+        question: 'Does it cost money to be on Google Maps?',
+        answer: 'Google does not charge for a Business Profile. You pay us for setting it up and looking after it, and nothing to Google.',
+      },
+      {
+        question: 'How long does it take to show up?',
+        answer: 'Filling in the details is quick. Then Google checks that the business is yours, and that can take from a few days to a few weeks.',
+      },
+      {
+        question: 'I have no shop. Can I still be on the map?',
+        answer: 'Yes, if you visit your customers. We hide your home address and show the areas you serve instead.',
+      },
+    ],
+  },
+  {
     slug: 'ads-and-social-media',
     name: 'Ads and social media',
     short: 'Google, Meta and posts',
     line: 'Posts and ads that sound like you on a good day.',
     summary: 'We make the ads and the posts, and move the budget to the ones that bring real customers to your site.',
     includes: ['Google and Meta ads', 'Posts and short videos', 'Tracking and reports'],
+    ai: 'It suggests several versions of an ad. We pick the good ones and test them.',
     intro:
       'A good website still needs visitors. We run your Google and Meta ads, make the posts and videos, and show you what came back for the money.',
     goodFor: ['New websites that need visitors', 'Stores with a clear best seller', 'Businesses with no time to post'],
@@ -193,6 +270,7 @@ export const services: Service[] = [
     line: 'Someone has to be awake at 2 am. Let it be the chatbot.',
     summary: 'It answers common questions, collects the details that matter and leaves your team a tidy list for the morning.',
     includes: ['Website and WhatsApp chat', 'Lead questions and follow-up', 'Email and CRM connections'],
+    ai: 'This one is all AI. When it is not sure, it hands over to a person.',
     intro:
       'A chat assistant on your website or WhatsApp that knows your services, asks the right questions and hands over to a person. Small automations do the copying and pasting.',
     goodFor: ['Businesses that miss messages after hours', 'Teams that answer the same things daily', 'Anyone copying leads into a sheet'],

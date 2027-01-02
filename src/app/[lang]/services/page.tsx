@@ -1,3 +1,4 @@
+import { AiLine } from '@/components/ai-line';
 import { Link } from '@/components/link';
 import { CallBand } from '@/components/page/call-band';
 import { PageHero } from '@/components/page/page-hero';
@@ -32,6 +33,7 @@ export default async function ServicesPage() {
                     <RiseArrow className="size-9 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </h3>
                   <p className={`mt-5 max-w-md text-lg leading-relaxed text-pretty ${dark ? 'text-white' : 'text-ink/80'}`}>{service.summary}</p>
+                  <AiLine label={ui.home.services.ai} text={service.ai} dark={dark} className="mt-6 max-w-lg" />
                   <ul className="mt-auto flex flex-wrap gap-2 pt-8">
                     {service.includes.map((item) => (
                       <li key={item} className={`rounded-full border px-4 py-1.5 ${dark ? 'border-white/35' : 'border-ink/25'}`}>

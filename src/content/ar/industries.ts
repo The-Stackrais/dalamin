@@ -65,7 +65,7 @@ export const industries: Industry[] = [
     ],
     plan: [
       { name: 'ننزّل المنيو على النت', text: 'موقع صغير وسريع فيه المنيو والأوقات والخريطة وطريقة الحجز.', service: 'business-websites' },
-      { name: 'يلقاك القريب منك', text: 'ملفك في قوقل وموقعك على الخريطة والمنيو، وكلها تقول نفس الكلام.', service: 'seo-and-ai-search' },
+      { name: 'يلقاك القريب منك', text: 'ملفك في قوقل وموقعك على الخريطة والمنيو، وكلها تقول نفس الكلام.', service: 'google-maps' },
       { name: 'نعبّي الأيام الهادية', text: 'منشورات وإعلانات صغيرة ليوم الأحد، مو لليلة الخميس.', service: 'ads-and-social-media' },
     ],
     faqs: [

@@ -280,3 +280,106 @@ export async function NightScene() {
     </Scene>
   );
 }
+
+/** A shop's own app, with an order on the way and a message that drops in. */
+export async function AppScene() {
+  const { app: t, shop } = (await getTexts()).ui.scenes;
+  const kinds = [shop.kind, 'phones', 'bag'] as const;
+  return (
+    <Scene>
+      <div className="relative">
+        <div className="flex h-[23rem] w-[12.5rem] flex-col overflow-hidden rounded-[2.2rem] border-[7px] border-ink bg-white text-ink shadow-2xl lg:h-[29rem] lg:w-[15.5rem]">
+          <div className="rounded-b-3xl bg-violet px-4 pt-5 pb-12 text-white">
+            <p className="text-sm">{t.name}</p>
+            <p className="font-display text-2xl leading-tight font-bold">{t.hello}</p>
+          </div>
+          <div className="mx-3 -mt-9 rounded-2xl bg-white p-3.5 shadow-lg ring-1 ring-ink/8">
+            <p className="text-sm leading-tight font-semibold lg:text-base">{t.order}</p>
+            <span className="relative mt-3 block h-2 overflow-hidden rounded-full bg-lilac">
+              <span className="loop absolute inset-0 origin-left rounded-full bg-violet rtl:origin-right" style={loop('fill-loop', { '--dur': '8s' })} />
+            </span>
+            <p className="mt-2.5 text-xs text-slate lg:text-sm">{t.time}</p>
+          </div>
+          <p className="mt-4 px-4 text-sm font-semibold">{t.again}</p>
+          <div className="mt-2 grid grid-cols-3 gap-2 px-3">
+            {kinds.map((kind, index) => (
+              <span key={kind} className="text-center text-xs">
+                <ProductArt kind={kind} className="mb-1 aspect-square w-full rounded-xl" />
+                {t.items[index]}
+              </span>
+            ))}
+          </div>
+          <div className="mt-auto flex justify-around border-t border-line px-3 py-3.5">
+            {['M4 11l8-7 8 7v9H4z', 'M5 8h14l1 12H4zM9 8a3 3 0 0 1 6 0', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1-5 15-5 16 0'].map((d, index) => (
+              <svg key={d} viewBox="0 0 24 24" className={`size-5 ${index === 0 ? 'text-violet' : 'text-ink/45'}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d={d} />
+              </svg>
+            ))}
+          </div>
+        </div>
+        <div className="loop absolute start-[-4.4rem] bottom-[13%] flex items-center gap-3 rounded-2xl bg-white p-3 pe-5 text-ink shadow-xl lg:start-[-7rem]" style={loop('pop-loop', { '--dur': '8s', '--delay': '1.2s' })}>
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-violet text-white">
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 21h4" />
+            </svg>
+          </span>
+          <p className="text-sm leading-tight">
+            <b className="block">{t.notice.title}</b>
+            {t.notice.text}
+          </p>
+        </div>
+        <Hand className="end-[-2.5rem] top-[-2.6rem] rotate-6 whitespace-nowrap rtl:-rotate-3 lg:end-[-5rem] lg:top-[-1.4rem] lg:rtl:top-[-2.8rem]">{t.note}</Hand>
+      </div>
+    </Scene>
+  );
+}
+
+/** Somebody nearby searches, and the map shows the way to the door. */
+export async function MapScene() {
+  const t = (await getTexts()).ui.scenes.map;
+  return (
+    <Scene>
+      <div className="relative w-[88%] max-w-[29rem]">
+        <div className="overflow-hidden rounded-3xl bg-white text-ink shadow-2xl">
+          <div className="relative">
+            <svg viewBox="0 0 400 250" className="block w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M0 0h400v250H0z" className="fill-mist" />
+              <path d="M262 0h138v64L318 92z" className="fill-sky" />
+              <path d="M28 96h84v62H28z" className="fill-leaf" />
+              <path d="M150 104h66v46h-66zM150 30h40v36h-40zM242 168h52v52h-52zM322 190h52v40h-52zM36 22h70v40H36z" className="fill-lilac" />
+              <path d="M-10 82H232L330 122H410M-10 178H410M130-10V260M224-10V260M312 114V260" strokeWidth="13" className="stroke-white" />
+              <path d="M62 178H224V82L312 116" pathLength="1" strokeDasharray="1 2" strokeWidth="7" className="loop stroke-violet" style={loop('route-loop', { '--dur': '8s' })} />
+              <circle cx="62" cy="178" r="17" className="fill-coral/25" />
+              <circle cx="62" cy="178" r="8.5" strokeWidth="4" className="fill-coral stroke-white" />
+            </svg>
+            <p className="absolute top-[78%] left-[15.5%] -translate-x-1/2 rounded-full bg-white px-3 py-1 text-xs font-semibold whitespace-nowrap shadow-md">{t.you}</p>
+            <span className="absolute top-[46%] left-[78%] w-[13%] -translate-x-1/2 -translate-y-full">
+              <svg viewBox="0 0 48 60" className="loop block w-full origin-bottom drop-shadow-lg" style={loop('pop-loop', { '--dur': '8s', '--delay': '1s' })}>
+                <path d="M24 58C10 40 3 33 3 22a21 21 0 0 1 42 0c0 11-7 18-21 36z" className="fill-violet stroke-white" strokeWidth="3" />
+                <circle cx="24" cy="22" r="8" className="fill-white" />
+              </svg>
+            </span>
+            <p className="absolute inset-x-4 top-4 flex items-center gap-3 rounded-full bg-white px-5 py-3 shadow-lg">
+              <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-violet" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
+                <path d="M15.5 15.5L21 21M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15z" />
+              </svg>
+              <span className="whitespace-nowrap">{t.search}</span>
+            </p>
+          </div>
+          <div className="p-5 lg:p-6">
+            <p className="font-display text-2xl leading-tight font-bold tracking-tight">{t.name}</p>
+            <p className="mt-1 text-slate">{t.open}</p>
+            <div className="mt-4 flex gap-2 max-sm:text-sm">
+              {t.buttons.map((button, index) => (
+                <span key={button} className={`rounded-full px-4 py-2 font-semibold ${index === 0 ? 'bg-violet text-white' : 'bg-mist'}`}>
+                  {button}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <Hand className="end-6 bottom-[-2.8rem] -rotate-3">{t.note}</Hand>
+      </div>
+    </Scene>
+  );
+}
